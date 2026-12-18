@@ -1,36 +1,26 @@
-Elektrotehnički fakultet Banja Luka  
-Katedra za računarsku tehniku i informatiku  
-Kriptografija i računarska zaštita  
-Projektni zadatak  
+Faculty of Electrical Engineering, University of Banja Luka <br>
+Department of Computer Engineering and Informatics<br>
+Cryptography and Computer Security<br>
+Project Assignment
 
-## Zadatak
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Napisati aplikaciju koja simulira rad jednostavnih kriptografskih algoritama. Potrebno
-je podržati minimalno sljedeće algoritme: Rail fence, Myszkowski i Playfair. Simulacija
-podrazumijeva enkripciju proizvoljno unesenog teksta. Dekripcija nije neophodna.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Da bi mogao da koristi aplikaciju, korisnik se prvo mora registrovati. Prilikom
-registracije, korisnik unosi korisničko ime i lozinku, nakon čega se u okviru aplikacije
-(automatski) izdaje digitalni sertifikat i par RSA ključeva za tog korisnika (ispisuje se putanja
-do kreiranog sertifikata i ključa). Voditi računa da podaci u sertifikatu budu povezani sa
-odgovarajućim korisničkim podacima. Svi podaci o korisniku koji su neophodni u sertifikatu
-se, takođe, unose prilikom registracije. Generisani sertifikat i privatni ključ treba da budu
-adekvatno zaštićeni.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Korisnici se prijavljuju na sistem kroz dva koraka. U prvom koraku je potrebno unijeti
-digitalni sertifikat, a u drugom korisničko ime i lozinku. Nakon uspješne prijave, korisniku se
-prikazuje spisak dostupnih algoritama za simulaciju. Korisnik bira odgovarajući algoritam,
-nakon čega unosi tekst koji želi enkriptovati (do 100 karaktera), kao i ključ za enkripciju.
-Nakon izvršene enkripcije, korisniku se prikazuje šifrat. Pored toga, rezultat svake simulacije
-koju korisnik inicira, čuva se u tekstualnoj datoteci, u formatu: TEKST | ALGORITAM | KLJUČ
-| ŠIFRAT. Na taj način, za svakog korisnika se kreira zasebna datoteka sa istorijom njegovih
-simulacija. Sadržaj svoje datoteke može da vidi samo prijavljeni korisnik i samo unutar
-aplikacije. Potrebno je zaštiti tajnost i integritet ovih datoteka u slučaju da im se pokuša
-pristupiti izvan aplikacije. Aplikacija treba da detektuje svaku neovlaštenu izmjenu datoteke
-i da o tome obavijesti odgovarajućeg korisnika nakon što se on prijavi u aplikaciju.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aplikacija podrazumijeva postojanje infrastrukture javnog ključa. Svi sertifikati treba
-da budu izdati od strane CA tijela koje je uspostavljeno prije početka rada aplikacije.
-Podrazumijevati da će se na proizvoljnoj lokaciji na fajl-sistemu nalaziti CA sertifikat, CRL
-lista, sertifikati svih korisnika, kao i privatni ključ trenutno prijavljenog korisnika (nije
-potrebno realizovati mehanizme za razmjenu ključeva).  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sve detalje zadatka koji nisu precizno specifikovani realizovati na proizvoljan način.
-Dozvoljena je upotreba proizvoljnog programskog jezika i odgovarajuće biblioteke za
-realizaciju kriptografskih funkcija (npr. Bouncy Castle). Način realizacije korisničkog
-interfejsa neće biti ocjenjivan. Aplikacija može bude konzolna ili sa grafičkim interfejsom.
+## Assignment
+
+Develop an application that simulates the operation of simple cryptographic algorithms. At least the following algorithms must be supported: Rail Fence, Myszkowski, and Playfair. The simulation involves encrypting arbitrary user-provided text. Decryption is not required.
+
+To use the application, a user must first register. During registration, the user enters a username and password, after which the application automatically issues a digital certificate and an RSA key pair for that user (the paths to the generated certificate and key must be displayed). Ensure that the certificate information is associated with the corresponding user information. All user information required for the certificate must also be provided during registration. The generated certificate and private key must be adequately protected.
+
+Users authenticate to the system in two steps. In the first step, they must provide their digital certificate, and in the second step, their username and password. After successful authentication, the user is presented with a list of available encryption algorithms. The user selects an algorithm and then enters the text to be encrypted (up to 100 characters), along with the encryption key.
+
+After encryption, the ciphertext is displayed to the user. Additionally, the result of every simulation initiated by the user is stored in a text file in the following format:
+
+`PLAINTEXT | ALGORITHM | KEY | CIPHERTEXT`
+
+A separate history file is created for each user. Only the authenticated user may view the contents of their history file, and only through the application.
+
+The confidentiality and integrity of these files must be protected against attempts to access them outside the application. The application must detect any unauthorized modification of a file and notify the corresponding user when they next log in.
+
+The application assumes the existence of a Public Key Infrastructure (PKI). All certificates must be issued by a CA (Certificate Authority) established before the application begins operation. Assume that the CA certificate, CRL (Certificate Revocation List), certificates of all users, and the private key of the currently authenticated user are stored at arbitrary locations in the file system. Implementing key exchange mechanisms is not required.
+
+Any details of the assignment that are not precisely specified may be implemented at the developer's discretion.
+
+The use of any programming language and an appropriate cryptographic library for implementing cryptographic functions (e.g., Bouncy Castle) is permitted. The implementation of the user interface will not be evaluated. The application may be either console-based or graphical.
